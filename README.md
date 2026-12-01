@@ -7,6 +7,8 @@
 
 A source-available proxy service that sits between AI agents and your email. AgentCloak holds OAuth tokens, IMAP credentials, and Apps Script secrets server-side, filters sensitive content, redacts PII and email addresses, and sanitizes for prompt injection — so agents can safely triage, summarize, and draft emails without seeing things they shouldn't.
 
+See the [privacy policy](PRIVACY.md) for this personal, self-hosted fork.
+
 ## Key Safety Features
 
 - **Read-only Gmail by default** — Gmail OAuth requests read-only access. Draft creation is disabled unless `GMAIL_ALLOW_DRAFTS=true` is explicitly set and Gmail is reconnected. Google's additional `gmail.compose` scope permits both drafting and sending, although this app exposes no send tool. Set `GMAIL_ALLOW_MARK_READ=true` and reauthorize to allow marking individual permitted messages read. This requires Google's broader `gmail.modify` scope, which also permits sending and other mailbox changes; the new tool only removes `UNREAD`. Other providers' credentials may also have broader permissions than the tools expose.
